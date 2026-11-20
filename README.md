@@ -7,6 +7,14 @@ Enhanced, paste-ready versions of the two live Google Ads landing pages for
 |---|---|---|---|
 | 1 | `/lp/new-patient-dental-cleaning-exam/` | General Dentist | [`enhanced/new-patient-dental-cleaning-exam.html`](enhanced/new-patient-dental-cleaning-exam.html) |
 | 2 | `/lp/emergency-dentist-chicago/` | Emergency Dentist | [`enhanced/emergency-dentist-chicago.html`](enhanced/emergency-dentist-chicago.html) |
+| 3 | **NEW:** `/lp/general-dentist-chicago/` (suggested) | General Dentist | [`new-pages/general-dentist-chicago.html`](new-pages/general-dentist-chicago.html) |
+
+> **New in this round: a premium, conversion-focused General Dentist landing page**, built
+> from scratch (not an edit of the pages above). Standalone HTML with its own scoped CSS, real
+> photos and verbatim Google reviews, 4.9★ / 830+ reviews, the BusinessRate *Best of 2026* award,
+> Gold+ Invisalign badge, offers, financing, doctors, technology, FAQ and a mobile sticky CTA.
+> Build notes, deployment steps, every source and the pre-launch checklist:
+> [`docs/GENERAL-DENTIST-LP.md`](docs/GENERAL-DENTIST-LP.md).
 
 ---
 
@@ -171,6 +179,7 @@ I kept the landing pages' existing tracking number everywhere, exactly as instru
 ## Repository layout
 
 ```
+new-pages/   ← NEW standalone landing pages (general-dentist-chicago.html)
 enhanced/    ← PASTE THESE. Enhanced, paste-ready Cornerstone blocks.
 original/    ← Pristine snapshots of the live pages (full page + extracted block),
                captured before any edits, so you can diff or roll back.
@@ -179,6 +188,7 @@ docs/
   KEYWORD-MAP.md      Each ad keyword → exactly where it now appears on the page
   QUALITY-SCORE.md    How each change maps to Google's Quality Score components
   VERIFIED-FACTS.md   Source for every factual claim on both pages
+  GENERAL-DENTIST-LP.md  New general-dentist LP: structure, sources, checks, launch list
   *.css               Reference copies of each page's stylesheet (NOT modified —
                       extracted only so class availability could be verified)
 ```
