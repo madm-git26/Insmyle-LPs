@@ -65,7 +65,7 @@ h1 em{font-style:normal;color:var(--blue)}
 .play:hover{transform:scale(1.08)}.play svg{width:34px;height:34px;fill:var(--blue);margin-left:4px}
 .play:not([hidden]):before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(255,255,255,.7);animation:pl 2s infinite}
 @keyframes pl{to{transform:scale(1.35);opacity:0}}
-.ph iframe,.ph video{width:100%;height:270px;border:0;display:block;background:#000}
+.ph iframe,.ph video{width:100%;height:270px;object-fit:cover;border:0;display:block;background:#000}
 .badge{position:absolute;left:14px;bottom:14px;background:#fff;border-radius:12px;padding:9px 14px;font-size:.84rem;font-weight:700;color:var(--navy);box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .badge span{color:var(--teal)}
 .hc-b{padding:22px}
@@ -202,8 +202,9 @@ section{padding:32px 0}
    </div>
   </div>
   <aside class="hero-card" aria-label="Appointment details">
+   <!-- Boston skyline time-lapse: Mixkit Free License (mixkit.co/free-stock-video/time-lapse-of-boston-skyline-11125/) -->
    <!-- HERO VIDEO: paste a YouTube ID (data-yt="dQw4w9WgXcQ") OR an MP4 URL (data-mp4="https://.../video.mp4"). Leave both empty to show the photo only. -->
-   <div class="ph" id="heroVideo" data-yt="" data-mp4=""><img src="assets/endo.webp" alt="Dentist gently treating a patient" width="640" height="270" fetchpriority="high"><button type="button" class="play" aria-label="Play video" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><div class="badge"><span>●</span> Accepting new patients</div></div>
+   <div class="ph" id="heroVideo" data-yt="" data-mp4=""><video class="hv" autoplay muted loop playsinline preload="auto" poster="assets/boston-poster.webp" aria-label="Time-lapse of the Boston skyline and harbor"><source src="assets/boston.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Play video" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><div class="badge"><span>●</span> Accepting new patients</div></div>
    <div class="hc-b">
     <h2>Ready when you are</h2>
     <p>Book online in minutes or call our friendly team — we'll find a time that works for you.</p>
@@ -389,5 +390,6 @@ btn.addEventListener('click',function(){var el;if(yt){el=document.createElement(
 else{el=document.createElement('video');el.src=mp;el.controls=true;el.autoplay=true;el.playsInline=true;el.poster=b.querySelector('img').src;}
 b.innerHTML='';b.appendChild(el);});})();
 </script>
+<script>if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){var v=document.querySelector(".hv");if(v){v.removeAttribute("autoplay");v.pause()}}</script>
 </body>
 </html>
