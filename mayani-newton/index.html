@@ -47,6 +47,14 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);backdro
 .hero{background:linear-gradient(160deg,#f3fafd 0%,#e3f2f9 100%);padding:28px 0 36px;position:relative;overflow:hidden}
 .hero:before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(0,135,164,.16),transparent 70%)}
 .hg{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;position:relative}
+.hero-bg{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;z-index:0}
+.hero:before{display:none}
+.hero:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(8,34,47,.88) 0%,rgba(14,51,69,.74) 55%,rgba(14,51,69,.5) 100%)}
+.hero .hg{z-index:2}
+.hero h1{color:#fff}.hero h1 em{color:#7fd6f0}
+.hero .ticks li{color:#fff}
+.hero .cta-row .btn-o{background:transparent;color:#fff;border-color:#fff}
+.hero .cta-row .btn-o:hover{background:rgba(255,255,255,.15)}
 .rate{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 10px;font-size:.88rem;font-weight:500;margin-bottom:16px;box-shadow:0 2px 8px rgba(14,51,69,.06)}
 .stars{color:#f5a623;letter-spacing:1px}
 h1{font-size:clamp(2.5rem,6.2vw,4.2rem);margin-bottom:16px}
@@ -188,6 +196,7 @@ section{padding:32px 0}
 <main id="top">
 <!-- HERO -->
 <section class="hero">
+ <video class="hv hero-bg" aria-hidden="true" autoplay muted loop playsinline preload="auto" poster="assets/boston-poster.webp"><source src="assets/boston.mp4" type="video/mp4"></video>
  <div class="wrap hg">
   <div>
    <div class="rate"><span class="stars" aria-hidden="true">★★★★★</span> 4.5 on Google · 47 reviews</div>
@@ -204,7 +213,7 @@ section{padding:32px 0}
   <aside class="hero-card" aria-label="Appointment details">
    <!-- Boston skyline time-lapse: Mixkit Free License (mixkit.co/free-stock-video/time-lapse-of-boston-skyline-11125/) -->
    <!-- HERO VIDEO: paste a YouTube ID (data-yt="dQw4w9WgXcQ") OR an MP4 URL (data-mp4="https://.../video.mp4"). Leave both empty to show the photo only. -->
-   <div class="ph" id="heroVideo" data-yt="" data-mp4=""><video class="hv" autoplay muted loop playsinline preload="auto" poster="assets/boston-poster.webp" aria-label="Time-lapse of the Boston skyline and harbor"><source src="assets/boston.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Play video" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><div class="badge"><span>●</span> Accepting new patients</div></div>
+   <div class="ph" id="heroVideo" data-yt="" data-mp4=""><img src="assets/endo.webp" alt="Dentist gently treating a patient" width="640" height="270" fetchpriority="high"><button type="button" class="play" aria-label="Play video" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><div class="badge"><span>●</span> Accepting new patients</div></div>
    <div class="hc-b">
     <h2>Ready when you are</h2>
     <p>Book online in minutes or call our friendly team — we'll find a time that works for you.</p>
@@ -390,6 +399,6 @@ btn.addEventListener('click',function(){var el;if(yt){el=document.createElement(
 else{el=document.createElement('video');el.src=mp;el.controls=true;el.autoplay=true;el.playsInline=true;el.poster=b.querySelector('img').src;}
 b.innerHTML='';b.appendChild(el);});})();
 </script>
-<script>if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){var v=document.querySelector(".hv");if(v){v.removeAttribute("autoplay");v.pause()}}</script>
+<script>if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){document.querySelectorAll(".hv").forEach(function(v){v.removeAttribute("autoplay");v.pause()})}</script>
 </body>
 </html>
