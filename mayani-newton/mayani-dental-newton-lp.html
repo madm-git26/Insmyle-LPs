@@ -73,9 +73,11 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);backdro
 .offc b{display:block;font-family:'Roboto Slab',serif;font-size:1.7rem;color:var(--blue-d);line-height:1.15;margin-bottom:6px}
 .offc span{color:var(--mut);font-size:1.08rem}
 .offc em{display:block;font-style:normal;font-size:.9rem;color:var(--mut);margin-top:6px}
-.ins{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
-.ins span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 20px;font-weight:700;color:var(--navy);font-size:1.05rem;box-shadow:0 2px 8px rgba(14,51,69,.05)}
-.ins span.hl{background:var(--ice);border-color:var(--teal);color:var(--blue-d)}
+.ins{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin-top:28px}
+.ins span{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:72px;padding:10px 8px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:12px;font-weight:700;color:var(--navy);font-size:1rem;line-height:1.25;box-shadow:0 2px 8px rgba(14,51,69,.05)}
+.ins span small{display:block;font-size:.8rem;font-weight:500;color:var(--mut);margin-top:3px}
+@media(max-width:1000px){.ins{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:600px){.ins{grid-template-columns:repeat(2,1fr);gap:10px}.ins span{min-height:64px;font-size:1.05rem}}
 .insn{text-align:center;color:var(--mut);margin-top:20px;font-size:1.05rem}
 .rate{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 10px;font-size:1rem;font-weight:500;margin-bottom:16px;box-shadow:0 2px 8px rgba(14,51,69,.06)}
 .stars{color:#f5a623;letter-spacing:1px}
@@ -377,7 +379,7 @@ section{padding:32px 0}
 <section>
  <div class="wrap">
   <div class="center"><div class="eyebrow">Insurance</div><h2>We Take Your Insurance</h2><p class="lead">We accept the following insurance plans. Not sure about your coverage? Call us and we'll help.</p></div>
-  <div class="ins"><span>BCBS</span><span>Delta Dental</span><span>United Healthcare</span><span>United Healthcare MEDICAID (Senior Care Option)</span><span>Ameritas</span><span>Cigna</span><span>MetLife</span><span>Dominion</span><span>MassHealth</span><span>Guardian</span><span>Altus</span><span>Aetna</span><span>Humana</span><span>Mass General Dental</span></div>
+  <div class="ins"><span>BCBS</span><span>Delta Dental</span><span>United Healthcare</span><span>United Healthcare Medicaid<small>Senior Care Option</small></span><span>Ameritas</span><span>Cigna</span><span>MetLife</span><span>Dominion</span><span>MassHealth</span><span>Guardian</span><span>Altus</span><span>Aetna</span><span>Humana</span><span>Mass General Dental</span></div>
  </div>
 </section>
 
