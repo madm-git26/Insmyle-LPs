@@ -60,6 +60,11 @@ h1 em{font-style:normal;color:var(--blue)}
 .hero-card{background:#fff;border-radius:22px;box-shadow:0 24px 60px rgba(14,51,69,.18);overflow:hidden}
 .hero-card .ph{position:relative}
 .hero-card .ph img{width:100%;height:270px;object-fit:cover}
+.play{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;border:0;background:rgba(255,255,255,.94);box-shadow:0 10px 30px rgba(0,0,0,.28);cursor:pointer;display:grid;place-items:center;transition:.2s}
+.play:hover{transform:scale(1.08)}.play svg{width:34px;height:34px;fill:var(--blue);margin-left:4px}
+.play:not([hidden]):before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(255,255,255,.7);animation:pl 2s infinite}
+@keyframes pl{to{transform:scale(1.35);opacity:0}}
+.ph iframe,.ph video{width:100%;height:270px;border:0;display:block;background:#000}
 .badge{position:absolute;left:14px;bottom:14px;background:#fff;border-radius:12px;padding:9px 14px;font-size:.84rem;font-weight:700;color:var(--navy);box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .badge span{color:var(--teal)}
 .hc-b{padding:22px}
@@ -151,7 +156,7 @@ section{padding:48px 0}
 .hero{padding-top:28px}
 .fin{padding:30px 22px}
 .dr{padding:22px}.dr img{max-width:220px}
-.hero-card .ph img{height:200px}
+.hero-card .ph img,.ph iframe,.ph video{height:210px}
 .cta-row .btn{flex:1 1 100%}
 .hide-m{display:none}
 }
@@ -192,7 +197,8 @@ section{padding:48px 0}
    <p class="micro">Prefer to text? Message us at (617) 964-3700.</p>
   </div>
   <aside class="hero-card" aria-label="Appointment details">
-   <div class="ph"><img src="assets/endo.webp" alt="Dentist gently treating a patient" width="640" height="270" fetchpriority="high"><div class="badge"><span>●</span> Accepting new patients</div></div>
+   <!-- HERO VIDEO: paste a YouTube ID (data-yt="dQw4w9WgXcQ") OR an MP4 URL (data-mp4="https://.../video.mp4"). Leave both empty to show the photo only. -->
+   <div class="ph" id="heroVideo" data-yt="" data-mp4=""><img src="assets/endo.webp" alt="Dentist gently treating a patient" width="640" height="270" fetchpriority="high"><button type="button" class="play" aria-label="Play video" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><div class="badge"><span>●</span> Accepting new patients</div></div>
    <div class="hc-b">
     <h2>Ready when you are</h2>
     <p>Book online in minutes or call our friendly team — we'll find a time that works for you.</p>
@@ -352,5 +358,11 @@ section{padding:48px 0}
  <a class="btn btn-o" href="tel:+16179643700" data-cta="bar-call">Call Now</a>
  <a class="btn btn-p" href="https://mayanidentalnewton.com/contact/" data-cta="bar-book">Book Online</a>
 </div>
+<script>
+(function(){var b=document.getElementById('heroVideo');if(!b)return;var yt=b.dataset.yt.trim(),mp=b.dataset.mp4.trim(),btn=b.querySelector('.play');if(!yt&&!mp)return;btn.hidden=false;
+btn.addEventListener('click',function(){var el;if(yt){el=document.createElement('iframe');el.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(yt)+'?autoplay=1&rel=0&modestbranding=1&playsinline=1';el.allow='autoplay; encrypted-media; picture-in-picture';el.allowFullscreen=true;el.title='Mayani Dental Newton video';}
+else{el=document.createElement('video');el.src=mp;el.controls=true;el.autoplay=true;el.playsInline=true;el.poster=b.querySelector('img').src;}
+b.innerHTML='';b.appendChild(el);});})();
+</script>
 </body>
 </html>
